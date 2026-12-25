@@ -9,6 +9,19 @@
 #
 # DRUPAL_ROOT defaults to clauded7, BASE to its URL; screenshots go to OUT
 # (default: a temporary folder, printed at the end).
+#
+# KNOWN FAILURES (2026-12-25, left for later work on the theme; they fail
+# the same with or without that day's change):
+# - update_test.sh "only the page's content and help blocks show in it":
+#   re-enabling bootstrap_native_admin copies the default theme's blocks
+#   (comment:recent, node:recent, search:form, user:new, user:online). The
+#   run LEAVES THEM ENABLED in the admin theme: switch them off after a run
+#   (block table, theme bootstrap_native_admin, keep system:main/system:help).
+# - update_ui.py "the updated preview keeps its sample and uses the named
+#   color" and "the preview shows Bootstrap's colors after Reset": 10 s waits
+#   on the settings preview redraw.
+# - update_ui.py "no JavaScript errors": "Cannot read properties of null
+#   (reading 'getAttribute')" while the preview frame redraws.
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 export DRUPAL_ROOT="${DRUPAL_ROOT:-$HOME/public_html/dev/claude.dev}"
