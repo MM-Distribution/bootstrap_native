@@ -2,6 +2,14 @@
 
 ## 7.x-1.0-dev
 
+- 2026-12-25: Drag handles (core's tabledrag) are a six-dot grip drawn in
+  CSS (muted, darker with a light box on hover, grab / grabbing cursor,
+  focus ring) in place of core's cross-arrows image. The rules sit outside
+  the cascade layer because core's system.base.css is unlayered.
+  Known (not from this change): on claude.dev the test suite fails four
+  checks (admin theme block copy, two preview timings, a preview JS error)
+  and leaves the admin theme with the front theme's blocks enabled.
+
 - 2026-10-20: First build on clauded7. Bootstrap 6.0.0-alpha.1 from Sass
   (only the parts used), Drupal's markup kept and styled through `@extend`;
   `.menu` renamed `.bs-menu` in Bootstrap's CSS and JS. Forms, fieldsets,

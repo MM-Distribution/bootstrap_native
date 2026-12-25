@@ -293,3 +293,48 @@
     @extend .theme-warning;
   }
 }
+
+// Outside the layer on purpose: core's system.base.css (kept, its tabledrag
+// rules serve the script) is unlayered, and unlayered CSS beats every layer.
+// Drag handle (misc/tabledrag.js adds a.tabledrag-handle > .handle): a
+// six-dot grip drawn in CSS in place of core's cross arrows image.
+// As specific as core's .draggable a.tabledrag-handle, and after it.
+.draggable a.tabledrag-handle,
+a.tabledrag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 2rem;
+  margin-inline-start: -.25rem;
+  color: var(--fg-3);
+  cursor: grab;
+  border-radius: var(--radius-3);
+  transition: color .15s ease-out, background-color .15s ease-out;
+
+  .handle {
+    width: .625rem;
+    height: 1rem;
+    padding: 0;
+    margin: 0;
+    background: radial-gradient(circle, currentcolor 1.5px, transparent 1.75px) 0 0 / .3125rem .3333rem repeat;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (hover: hover) {
+  .draggable a.tabledrag-handle:hover,
+  .draggable a.tabledrag-handle-hover {
+    color: var(--fg-1);
+    background-color: var(--bg-2);
+  }
+}
+
+body.drag,
+body.drag .draggable a.tabledrag-handle {
+  cursor: grabbing;
+}
